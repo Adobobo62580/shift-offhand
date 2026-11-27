@@ -1,0 +1,13 @@
+// ATTENTION : adaptez les versions a celles du template officiel Fabric pour 26.x
+// (https://fabricmc.net/develop/template/) : plugin Loom "non obfusque", plus de ligne "mappings".
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.14-SNAPSHOT'
+}
+version = '1.0.0'
+group = 'fr.shiftoffhand'
+base { archivesName = 'shift-offhand' }
+dependencies {
+    minecraft "com.mojang:minecraft:26.1"
+    implementation "net.fabricmc:fabric-loader:0.18.0"
+}
+tasks.withType(JavaCompile).configureEach { it.options.release = 25 }

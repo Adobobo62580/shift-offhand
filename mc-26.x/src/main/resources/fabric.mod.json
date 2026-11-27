@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "shiftoffhand",
+  "version": "1.0.0",
+  "name": "Shift Offhand",
+  "description": "Shift + clic gauche envoie l'objet dans la seconde main (categories reglables).",
+  "environment": "client",
+  "entrypoints": { "client": ["fr.shiftoffhand.ShiftOffhandClient"] },
+  "mixins": ["shiftoffhand.mixins.json"],
+  "depends": { "fabricloader": ">=0.15.0", "minecraft": ">=26.1 <=26.3" }
+}
