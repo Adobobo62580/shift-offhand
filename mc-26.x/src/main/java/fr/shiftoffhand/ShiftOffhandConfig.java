@@ -49,6 +49,20 @@ public class ShiftOffhandConfig {
         }
     }
 
+    public static Data data() {
+        reloadIfChanged();
+        return data;
+    }
+
+    public static void save() {
+        try {
+            Files.writeString(FILE, GSON.toJson(data));
+            lastModified = Files.getLastModifiedTime(FILE).toMillis();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     private static void reloadIfChanged() {
         try {
             if (Files.exists(FILE) && Files.getLastModifiedTime(FILE).toMillis() != lastModified) load();

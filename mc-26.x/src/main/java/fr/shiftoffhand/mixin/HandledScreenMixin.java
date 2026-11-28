@@ -30,6 +30,7 @@ public abstract class HandledScreenMixin {
 
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.gameMode == null) return;
+        if (!mc.player.getOffhandItem().isEmpty()) return;   // seconde main occupee -> shift-clic classique
         if (!(slot.container instanceof Inventory)) return;
         if (slot.getContainerSlot() > 35) return;
         ItemStack stack = slot.getItem();

@@ -1,11 +1,17 @@
 {
   "schemaVersion": 1,
   "id": "shiftoffhand",
-  "version": "1.0.0",
-  "name": "Shift Offhand",
-  "description": "Shift + clic gauche envoie l'objet dans la seconde main (categories reglables).",
+  "version": "1.1.0",
+  "name": "Quick Secondary Hand",
+  "description": "Shift + clic gauche envoie l'objet dans la seconde main si elle est vide (comme le bouclier). Categories reglables dans Mod Menu.",
+  "license": "MIT",
+  "icon": "assets/shiftoffhand/icon.png",
   "environment": "client",
-  "entrypoints": { "client": ["fr.shiftoffhand.ShiftOffhandClient"] },
+  "entrypoints": {
+    "client": ["fr.shiftoffhand.ShiftOffhandClient"],
+    "modmenu": ["fr.shiftoffhand.ModMenuIntegration"]
+  },
   "mixins": ["shiftoffhand.mixins.json"],
-  "depends": { "fabricloader": ">=0.15.0", "minecraft": ">=26.1 <=26.3" }
+  "depends": { "fabricloader": ">=0.15.0", "minecraft": ">=26.1" },
+  "suggests": { "modmenu": "*" }
 }

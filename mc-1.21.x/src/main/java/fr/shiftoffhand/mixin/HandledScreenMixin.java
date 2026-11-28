@@ -24,11 +24,11 @@ public abstract class HandledScreenMixin {
         if (slot == null || type != SlotActionType.QUICK_MOVE || button != 0) return;
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.player == null || mc.interactionManager == null) return;
-        if (!(slot.inventory instanceof PlayerInventory)) return; // seulement l'inventaire du joueur
+        if (!mc.player.getOffHandStack().isEmpty()) return;        // seconde main occupee -> shift-clic classique
+        if (!(slot.inventory instanceof PlayerInventory)) return;  // seulement l'inventaire du joueur
         if (slot.getIndex() > 35) return;                          // pas armure / seconde main
         ItemStack stack = slot.getStack();
         if (!ShiftOffhandConfig.accepts(stack)) return;
-        // Meme action que la touche F sur un slot (SWAP avec la seconde main) -> marche sur serveur vanilla
         mc.interactionManager.clickSlot(handler.syncId, slotId, 40, SlotActionType.SWAP, mc.player);
         ci.cancel();
     }
