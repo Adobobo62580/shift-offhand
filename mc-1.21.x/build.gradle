@@ -1,9 +1,9 @@
 plugins {
     id 'fabric-loom' version '1.9-SNAPSHOT'
 }
-version = '1.2.1'
+version = '1.2.2'
 group = 'fr.shiftoffhand'
-base { archivesName = 'quick-secondary-hand' }
+base { archivesName = 'quick-secondary-hand-mc1.21' }
 repositories {
     maven { url = 'https://maven.terraformersmc.com/releases/' }
 }

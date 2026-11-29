@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "shiftoffhand",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "name": "Quick Secondary Hand",
   "description": "Shift + clic gauche envoie l'objet dans la seconde main si elle est vide (comme le bouclier). Categories reglables dans Mod Menu.",
   "license": "MIT",

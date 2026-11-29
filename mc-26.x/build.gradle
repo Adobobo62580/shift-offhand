@@ -1,15 +1,15 @@
 plugins {
     id 'net.fabricmc.fabric-loom' version '1.14-SNAPSHOT'
 }
-version = '1.2.1'
+version = '1.2.2'
 group = 'fr.shiftoffhand'
-base { archivesName = 'quick-secondary-hand' }
+base { archivesName = 'quick-secondary-hand-mc26' }
 repositories {
     maven { url = 'https://maven.terraformersmc.com/' }
 }
 dependencies {
-    minecraft "com.mojang:minecraft:26.3"
+    minecraft "com.mojang:minecraft:26.1"
     implementation "net.fabricmc:fabric-loader:0.18.0"
-    compileOnly("com.terraformersmc:modmenu:21.0.0") { transitive = false }
+    compileOnly("com.terraformersmc:modmenu:18.0.2") { transitive = false }
 }
 tasks.withType(JavaCompile).configureEach { it.options.release = 25 }
