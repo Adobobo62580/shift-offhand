@@ -57,10 +57,22 @@ public class ShiftOffhandConfigScreen extends Screen {
         addRow(new ItemStack(Items.WATER_BUCKET), "Seaux (tous)", cellX(2, cols, x0), cellY(2, cols, cy), CELL, () -> d.buckets, v -> d.buckets = v);
         addRow(new ItemStack(Items.TOTEM_OF_UNDYING), "Totem d'immortalit\u00e9", cellX(3, cols, x0), cellY(3, cols, cy), CELL, () -> d.totem, v -> d.totem = v);
         addRow(new ItemStack(Items.FIREWORK_ROCKET), "Feux d'artifice", cellX(4, cols, x0), cellY(4, cols, cy), CELL, () -> d.fireworks, v -> d.fireworks = v);
-        addRow(new ItemStack(Items.RED_WOOL), "Blocs de construction", cellX(5, cols, x0), cellY(5, cols, cy), CELL, () -> d.building_blocks, v -> d.building_blocks = v);
+        addRow(blockIcon(), "Blocs de construction", cellX(5, cols, x0), cellY(5, cols, cy), CELL, () -> d.building_blocks, v -> d.building_blocks = v);
 
         addRenderableWidget(Button.builder(Component.literal("Termin\u00e9"), b -> onClose())
                 .bounds(width / 2 - 50, panelY + panelH - 30, 100, 20).build());
+    }
+
+    /** Icone des blocs de construction : cherchee par nom pour ne pas casser si Mojang renomme la laine. */
+    private static ItemStack blockIcon() {
+        for (String n : new String[]{"RED_WOOL", "WHITE_WOOL", "OAK_PLANKS", "STONE"}) {
+            try {
+                Object o = Items.class.getField(n).get(null);
+                if (o instanceof net.minecraft.world.item.Item item) return new ItemStack(item);
+            } catch (Exception ignored) {
+            }
+        }
+        return new ItemStack(Items.ENDER_PEARL);
     }
 
     private static int cellX(int i, int cols, int x0) { return x0 + (i % cols) * (CELL + GAP); }

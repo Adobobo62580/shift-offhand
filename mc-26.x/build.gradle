@@ -1,7 +1,7 @@
 plugins {
     id 'net.fabricmc.fabric-loom' version '1.14-SNAPSHOT'
 }
-version = '1.2.0'
+version = '1.2.1'
 group = 'fr.shiftoffhand'
 base { archivesName = 'quick-secondary-hand' }
 repositories {
